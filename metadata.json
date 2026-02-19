@@ -1,0 +1,5 @@
+{
+  "name": "Big IDE ",
+  "description": "A professional, cloud-based Integrated Development Environment powered by Google Gemini for code execution simulation and intelligent debugging.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big IDE - Professional AI Environment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PrismJS Theme (VS Code Dark) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <style>
+        /* Custom scrollbar to match the dark theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424242; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f4f4f; 
+        }
+        ::-webkit-scrollbar-corner {
+            background: #1e1e1e;
+        }
+        body {
+            background-color: #1e1e1e; /* VS Code Background */
+            color: #cccccc;
+            margin: 0;
+            overflow: hidden;
+        }
+        /* Syntax highlighting overrides for textarea overlay */
+        .editor-container {
+            position: relative;
+            line-height: 1.5;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+        }
+        .editor-textarea {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 1;
+            margin: 0;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            color: transparent; /* Hide text but keep caret */
+            caret-color: #fff; /* Visible caret */
+            resize: none;
+            outline: none;
+            z-index: 1;
+            overflow: hidden;
+            white-space: pre;
+            padding-left: 3rem; /* Space for line numbers */
+        }
+        .editor-highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            padding: 0;
+            z-index: 0;
+            overflow: hidden;
+            white-space: pre;
+            pointer-events: none; /* Let clicks pass through */
+            padding-left: 3rem; /* Space for line numbers */
+        }
+        .line-numbers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3rem;
+            height: 100%;
+            background: #1e1e1e;
+            color: #858585;
+            text-align: right;
+            padding-right: 10px;
+            z-index: 2;
+            pointer-events: none;
+            border-right: 1px solid #333;
+        }
+    </style>
+    <script>
+      // Polyfill process.env for geminiService to prevent crashes
+      if (typeof process === 'undefined') {
+        window.process = { env: { API_KEY: '' } };
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.454.0?deps=react@18.2.0,react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client?deps=react@18.2.0",
+    "react": "https://esm.sh/react@18.2.0",
+    "prismjs": "https://esm.sh/prismjs@1.29.0",
+    "prismjs/components/prism-clike": "https://esm.sh/prismjs@1.29.0/components/prism-clike?deps=prismjs@1.29.0",
+    "prismjs/components/prism-c": "https://esm.sh/prismjs@1.29.0/components/prism-c?deps=prismjs@1.29.0",
+    "prismjs/components/prism-cpp": "https://esm.sh/prismjs@1.29.0/components/prism-cpp?deps=prismjs@1.29.0",
+    "prismjs/components/prism-python": "https://esm.sh/prismjs@1.29.0/components/prism-python?deps=prismjs@1.29.0",
+    "prismjs/components/prism-javascript": "https://esm.sh/prismjs@1.29.0/components/prism-javascript?deps=prismjs@1.29.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "prismjs/": "https://esm.sh/prismjs@^1.30.0/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
